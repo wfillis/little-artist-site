@@ -1,0 +1,5 @@
+.DS_Store
+.env
+.env.*
+# Original artwork photos stay local: they can contain location data and personal details.
+input/
