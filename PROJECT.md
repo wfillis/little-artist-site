@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v6
+Version: v7
 Updated: 2026-12-28
 
 ## Status
@@ -14,8 +14,10 @@ Updated: 2026-12-28
 | Repository | Public since 2026-12-28 |
 | Artist credit | "Little Artist" only |
 | Sales | None. No shop or prints for sale. |
-| Comments | All comments allowed, shown straight away with no approval step. Not built; storage service to be chosen. |
-| Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white. First version shows "Coming soon" frames. |
+| Comments | Live. Cloudflare Worker and D1 database `little-artist-comments`. No approval step. Hide one with `comments-api/comments.sh`. |
+| Pictures | 10 published. Handwritten web address removed from five. |
+| Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white, with a welcome text |
+| HTTPS | On. Certificate to 2027-03-28, renewed by GitHub. |
 
 ## Rules
 
@@ -27,4 +29,4 @@ Locked decisions and privacy rules: `CLAUDE.md`. Working steps: `.claude/skills/
 
 ## Next step
 
-Add the first pictures to `input/`, prepare clean copies, and publish them. Choose the comments storage service and build comments.
+Add more pictures when supplied. Optional: a title or a few words from the artist for each picture.

@@ -1,6 +1,6 @@
 # Little Artist site: steering file
 
-Version: v2
+Version: v3
 Status: LOCKED
 
 Only the site owner changes the locked decisions below, by saying so in chat. If a request
@@ -17,14 +17,17 @@ Current status and next steps are in `PROJECT.md`.
 | Hosting | GitHub Pages from `wfillis/little-artist-site`. A push to `main` that changes `src/` goes live. |
 | DNS | Four A records on `@` and a `www` CNAME, all "DNS only". Do not turn on the Cloudflare proxy. |
 | Colours | Blue `#1f5fd0`, purple `#6b3fb5`, red `#d42a3c`, on a white or very light background |
-| Comments | All visitor comments are allowed and appear straight away, with no approval step (owner, 2026-12-28) |
+| Comments | All visitor comments are allowed and appear straight away, with no approval step (owner, 2026-12-28). A speed limit stops floods; it does not filter anyone. |
+| Comments service | Cloudflare Worker and D1 database, both named `little-artist-comments`, code in `comments-api/`. Never store visitor IP addresses. |
+| Welcome text | "I am a six year old child who loves to draw." (owner, 2026-12-28) |
 
 ## Privacy rules (never relaxed for speed)
 
-1. This repository and its history are public. Never put the child's name, age, school, location
-   or a photograph of the child in any file, file name, commit message, page or image.
-2. The child writes their name on the pictures. Scan every image and remove the name before it is
-   committed or uploaded. No exceptions.
+1. This repository and its history are public. Never put the child's name, school, location or a
+   photograph of the child in any file, file name, commit message, page or image. The age appears
+   only in the welcome text, by the owner's decision; do not repeat or add to it elsewhere.
+2. Scan every image and remove the child's name, and any handwritten "little artist .co.uk" web
+   address, before it is committed or uploaded. No exceptions.
 3. Originals stay in `input/`, which git ignores. Never commit an original.
 4. Remove metadata from every published image.
 5. Private terms and local paths are in `CLAUDE.local.md`, which git ignores. Never copy its
@@ -32,7 +35,7 @@ Current status and next steps are in `PROJECT.md`.
 
 ## Open, not locked
 
-- Which service stores the comments. GitHub Pages cannot store them itself.
+- Whether each picture has a title and a few words from the artist.
 
 ## How to work
 

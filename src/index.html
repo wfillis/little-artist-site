@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src https://little-artist-comments.little-artist-comments.workers.dev; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Little Artist Gallery</title>
   <meta name="description" content="A gallery of drawings and paintings by Little Artist.">
@@ -14,22 +14,67 @@
   <meta property="og:url" content="https://littleartistgallery.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/comments.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#gallery">Skip to the pictures</a>
   <header>
     <h1 aria-label="Little Artist"><span class="word" aria-hidden="true"><span class="c1">L</span><span class="c2">i</span><span class="c3">t</span><span class="c1">t</span><span class="c2">l</span><span class="c3">e</span></span> <span class="word" aria-hidden="true"><span class="c1">A</span><span class="c2">r</span><span class="c3">t</span><span class="c1">i</span><span class="c2">s</span><span class="c3">t</span></span></h1>
     <p>Welcome to my gallery!</p>
+    <p>I am a six year old child who loves to draw.</p>
     <a class="button" href="#gallery">See my pictures</a>
   </header>
-  <main id="gallery" tabindex="-1">
-    <h2>My pictures</h2>
-    <p class="intro">My first pictures are coming soon!</p>
+  <main>
+    <h2 id="gallery" tabindex="-1">My pictures</h2>
     <ul class="grid">
-        <li class="card"><div class="frame"><span>Coming soon</span></div></li>
-        <li class="card"><div class="frame"><span>Coming soon</span></div></li>
-        <li class="card"><div class="frame"><span>Coming soon</span></div></li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-01.jpg"><img src="assets/art/picture-01-small.jpg" srcset="assets/art/picture-01-small.jpg 800w, assets/art/picture-01.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="Large overlapping hearts in purple, red and blue crayon"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-02.jpg"><img src="assets/art/picture-02-small.jpg" srcset="assets/art/picture-02-small.jpg 800w, assets/art/picture-02.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A red, brown and purple animal with a tail, two ears and a blue eye"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-03.jpg"><img src="assets/art/picture-03-small.jpg" srcset="assets/art/picture-03-small.jpg 800w, assets/art/picture-03.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A purple and red crayon drawing of a rounded shape on top of a rectangle"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-04.jpg"><img src="assets/art/picture-04-small.jpg" srcset="assets/art/picture-04-small.jpg 800w, assets/art/picture-04.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="The letter I, a purple heart and two smiling people, one with long hair and one with short spiky hair" loading="lazy"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-05.jpg"><img src="assets/art/picture-05-small.jpg" srcset="assets/art/picture-05-small.jpg 800w, assets/art/picture-05.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="The words i, a heart, evrething, written in purple and red crayon" loading="lazy"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-06.jpg"><img src="assets/art/picture-06-small.jpg" srcset="assets/art/picture-06-small.jpg 800w, assets/art/picture-06.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="The words i love math, written in purple and red crayon" loading="lazy"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-07.jpg"><img src="assets/art/picture-07-small.jpg" srcset="assets/art/picture-07-small.jpg 800w, assets/art/picture-07.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A dark, shiny watermelon slice covered in glitter, with purple cat stamps around it" loading="lazy"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-08.jpg"><img src="assets/art/picture-08-small.jpg" srcset="assets/art/picture-08-small.jpg 800w, assets/art/picture-08.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="Sweeping curves of red, green and gold glitter" loading="lazy"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-09.jpg"><img src="assets/art/picture-09-small.jpg" srcset="assets/art/picture-09-small.jpg 800w, assets/art/picture-09.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A thick patch of red and green glitter, with small purple cat stamps" loading="lazy"></a>
+        </li>
+        <li class="card">
+          <a class="frame" href="assets/art/picture-10.jpg"><img src="assets/art/picture-10-small.jpg" srcset="assets/art/picture-10-small.jpg 800w, assets/art/picture-10.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="Small patches of red and green glitter with a purple cat stamp" loading="lazy"></a>
+        </li>
     </ul>
+    <section id="comments" data-api="https://little-artist-comments.little-artist-comments.workers.dev/v1/comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Leave a message</h2>
+      <form id="comment-form">
+        <label for="name">Your first name or nickname</label>
+        <input id="name" name="name" maxlength="40" autocomplete="nickname" required>
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="4" maxlength="500" required></textarea>
+        <p class="note">Everyone can see messages straight away. Please do not include surnames, addresses or other private details.</p>
+        <button class="button" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+      <noscript><p>Messages need JavaScript to be switched on.</p></noscript>
+      <h3>Messages</h3>
+      <p id="list-status" role="status"></p>
+      <ul id="comment-list"></ul>
+      <button class="button" id="more" type="button" hidden>Show more</button>
+    </section>
   </main>
   <footer><p>All pictures by Little Artist. Please do not copy them.</p></footer>
 </body>

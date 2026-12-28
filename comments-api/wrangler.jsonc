@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "little-artist-comments",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "little-artist-comments", "database_id": "e5d0801f-ffbe-49a1-99f5-a40c094c716d", "migrations_dir": "migrations" }
+  ],
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "7101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "7102", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

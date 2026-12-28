@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info: { title: Little Artist comments, version: 1.0.0 }
+paths:
+  /v1/comments:
+    get:
+      summary: List visible comments, newest first, 20 at a time
+      security: []
+      parameters: [{ name: cursor, in: query, schema: { type: string } }]
+      responses:
+        '200':
+          description: One page of comments
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [comments, next_cursor]
+                properties:
+                  comments: { type: array, items: { $ref: '#/components/schemas/Comment' } }
+                  next_cursor: { type: [string, 'null'] }
+        '400': { $ref: '#/components/responses/Problem' }
+    post:
+      summary: Add a comment, published immediately. The id makes retries safe.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, name, message]
+              properties:
+                id: { type: string, format: uuid }
+                name: { type: string, minLength: 1, maxLength: 40 }
+                message: { type: string, minLength: 1, maxLength: 500 }
+      responses:
+        '201': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/Comment' } } } }
+        '400': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '415': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+components:
+  schemas:
+    Comment:
+      type: object
+      required: [id, name, message, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        message: { type: string }
+        created_at: { type: string, format: date-time }
+  responses:
+    Problem:
+      description: The request was refused
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [status, code, title]
+            properties: { status: { type: integer }, code: { type: string }, title: { type: string } }
