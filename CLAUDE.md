@@ -1,6 +1,6 @@
 # Little Artist site: steering file
 
-Version: v4
+Version: v5
 Status: LOCKED
 
 Only the site owner changes the locked decisions below, by saying so in chat. If a request
@@ -20,6 +20,8 @@ Current status and next steps are in `PROJECT.md`.
 | Comments | All visitor comments are allowed and appear straight away, with no approval step (owner, 2026-12-28). A speed limit stops floods; it does not filter anyone. |
 | Comments service | Cloudflare Worker and D1 database, both named `little-artist-comments`, code in `comments-api/`. Never store visitor IP addresses. |
 | Message alerts | Always email the owner about every new message (owner, 2026-12-28). The address is the Worker secret `OWNER_EMAIL`; never write it in a tracked file. |
+| New-picture emails | Visitors can sign up on `src/signup.html`. Sent with Resend's free plan. One email after an hour with no new pictures, and never more than one a day (owner, 2026-12-28). People must confirm first; unsubscribing deletes their address. |
+| Subscriber privacy | Addresses live only in the D1 database. Never copy them to files, logs, commits or chat. Keep Worker request logging off. |
 | Welcome text | "I am a six year old child who loves to draw." (owner, 2026-12-28) |
 
 ## Privacy rules (never relaxed for speed)

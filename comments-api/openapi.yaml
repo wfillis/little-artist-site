@@ -40,7 +40,49 @@ paths:
         '413': { $ref: '#/components/responses/Problem' }
         '415': { $ref: '#/components/responses/Problem' }
         '429': { $ref: '#/components/responses/Problem' }
+  /v1/subscribers:
+    post:
+      summary: Ask for new-picture emails. Always gives the same answer, whether or not the address is known.
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: false, required: [email], properties: { email: { type: string, format: email, maxLength: 254 } } } } }
+      responses:
+        '202': { description: A confirmation email will be sent if needed }
+        '400': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /v1/subscribers/confirm:
+    post:
+      summary: Confirm a sign-up with the token from the email
+      security: []
+      requestBody: { $ref: '#/components/requestBodies/Token' }
+      responses:
+        '200': { description: Confirmed }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/subscribers/remove:
+    post:
+      summary: Unsubscribe from the website and delete the address
+      security: []
+      requestBody: { $ref: '#/components/requestBodies/Token' }
+      responses:
+        '200': { description: Deleted, or already gone }
+        '400': { $ref: '#/components/responses/Problem' }
+  /v1/unsubscribe:
+    post:
+      summary: One-click unsubscribe, called by mail apps (RFC 8058)
+      security: []
+      parameters: [{ name: token, in: query, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Deleted, or already gone }
+        '400': { $ref: '#/components/responses/Problem' }
 components:
+  requestBodies:
+    Token:
+      required: true
+      content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string, pattern: '^[0-9a-f]{64}$' } } } } }
   schemas:
     Comment:
       type: object

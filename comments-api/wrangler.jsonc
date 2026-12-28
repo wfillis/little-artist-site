@@ -10,7 +10,7 @@
   ],
   "send_email": [{ "name": "EMAIL" }],
   "triggers": { "crons": ["*/10 * * * *"] },
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "ratelimits": [
     { "name": "PER_VISITOR", "namespace_id": "7101", "simple": { "limit": 3, "period": 60 } },
     { "name": "EVERYONE", "namespace_id": "7102", "simple": { "limit": 30, "period": 60 } }

@@ -1,24 +1,13 @@
 // Public comments API. Comments appear immediately; there is no approval step.
 // Only the name, message and time are stored. Visitor IP addresses are never stored or logged.
-const ORIGIN = 'https://littleartistgallery.com';
+import { ORIGIN, reply, problem } from './http.js';
+import { subscribe, confirm, unsubscribe, runPictureEmails } from './subscribers.js';
+
+const API = 'https://little-artist-comments.little-artist-comments.workers.dev';
 const MAX = { name: 40, message: 500, body: 8192 };
 const PAGE = 20;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const CURSOR = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)_([0-9a-f-]{36})$/;
-
-const reply = (status, body, extra = {}) =>
-  new Response(body === null ? null : JSON.stringify(body), {
-    status,
-    headers: {
-      'Access-Control-Allow-Origin': ORIGIN,
-      'Cache-Control': 'no-store',
-      'Content-Type': status >= 400 ? 'application/problem+json' : 'application/json',
-      'X-Content-Type-Options': 'nosniff',
-      Vary: 'Origin',
-      ...extra,
-    },
-  });
-const problem = (status, code, title, extra) => reply(status, { status, code, title }, extra);
 
 // Removes control and text-direction characters that could disguise or break the page.
 const tidy = (s) =>
@@ -68,23 +57,25 @@ async function notifyMissed(env) {
   }
 }
 
-async function create(request, env, ctx) {
+// Checks shared by every form on the site. Returns { body } or { refused }.
+async function readForm(request, env, form) {
   if (request.headers.get('Origin') !== ORIGIN)
-    return problem(403, 'origin_not_allowed', 'Comments can only be sent from the gallery website.');
+    return { refused: problem(403, 'origin_not_allowed', 'This can only be sent from the gallery website.') };
   if (!/^application\/json\b/i.test(request.headers.get('Content-Type') || ''))
-    return problem(415, 'json_required', 'Send the comment as JSON.');
+    return { refused: problem(415, 'json_required', 'Send the form as JSON.') };
   // Speed limit only: nobody's comment is reviewed or filtered.
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const mine = await env.PER_VISITOR.limit({ key: ip });
-  if (!mine.success || !(await env.EVERYONE.limit({ key: 'all' })).success)
-    return problem(429, 'too_many_comments', 'Please wait a minute and try again.', { 'Retry-After': '60' });
-
+  const mine = await env.PER_VISITOR.limit({ key: `${form}:${ip}` });
+  if (!mine.success || !(await env.EVERYONE.limit({ key: `${form}:all` })).success)
+    return { refused: problem(429, 'too_fast', 'Please wait a minute and try again.', { 'Retry-After': '60' }) };
   if (Number(request.headers.get('Content-Length')) > MAX.body)
-    return problem(413, 'too_large', 'The comment is too long.');
+    return { refused: problem(413, 'too_large', 'That is too long.') };
   const raw = await request.text();
-  if (raw.length > MAX.body) return problem(413, 'too_large', 'The comment is too long.');
-  let body;
-  try { body = JSON.parse(raw); } catch { return problem(400, 'invalid_json', 'The comment could not be read.'); }
+  if (raw.length > MAX.body) return { refused: problem(413, 'too_large', 'That is too long.') };
+  try { return { body: JSON.parse(raw) }; } catch { return { refused: problem(400, 'invalid_json', 'The form could not be read.') }; }
+}
+
+async function create(body, env, ctx) {
   if (!body || typeof body !== 'object' || Array.isArray(body) ||
       Object.keys(body).some((k) => !['id', 'name', 'message'].includes(k)) ||
       typeof body.id !== 'string' || !UUID.test(body.id))
@@ -107,26 +98,36 @@ async function create(request, env, ctx) {
 
 export default {
   async scheduled(_event, env) {
-    await notifyMissed(env);
+    // Separate jobs: a fault in one must not stop the other.
+    await notifyMissed(env).catch((e) => console.error('alerts run failed', e?.message));
+    await runPictureEmails(env, API).catch((e) => console.error('picture email run failed', e?.message));
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
       if (url.pathname === '/healthz') return reply(200, { status: 'ok' });
-      if (url.pathname !== '/v1/comments') return problem(404, 'not_found', 'Not found.');
-      switch (request.method) {
-        case 'OPTIONS':
-          return reply(204, null, {
-            'Access-Control-Allow-Methods': 'GET, POST',
-            'Access-Control-Allow-Headers': 'Content-Type',
-            'Access-Control-Max-Age': '86400',
-          });
-        case 'GET': return await list(url, env);
-        case 'POST': return await create(request, env, ctx);
-        default: return problem(405, 'method_not_allowed', 'Method not allowed.', { Allow: 'GET, POST, OPTIONS' });
-      }
+      // Mail apps call this address directly for one-click unsubscribe, so it has no Origin check.
+      if (url.pathname === '/v1/unsubscribe' && request.method === 'POST')
+        return await unsubscribe(url.searchParams.get('token'), env);
+      const forms = {
+        '/v1/comments': (body) => create(body, env, ctx),
+        '/v1/subscribers': (body) => subscribe(body, env, ctx),
+        '/v1/subscribers/confirm': (body) => confirm(body, env),
+        '/v1/subscribers/remove': (body) => unsubscribe(body?.token, env),
+      };
+      if (!Object.hasOwn(forms, url.pathname)) return problem(404, 'not_found', 'Not found.');
+      if (request.method === 'OPTIONS')
+        return reply(204, null, {
+          'Access-Control-Allow-Methods': 'GET, POST',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'Access-Control-Max-Age': '86400',
+        });
+      if (request.method === 'GET' && url.pathname === '/v1/comments') return await list(url, env);
+      if (request.method !== 'POST') return problem(405, 'method_not_allowed', 'Method not allowed.', { Allow: 'POST, OPTIONS' });
+      const { body, refused } = await readForm(request, env, url.pathname);
+      return refused ?? await forms[url.pathname](body);
     } catch (e) {
-      console.error('comments request failed', request.method, e?.message);
+      console.error('request failed', request.method, e?.message);
       return problem(500, 'server_error', 'Something went wrong. Please try again.');
     }
   },

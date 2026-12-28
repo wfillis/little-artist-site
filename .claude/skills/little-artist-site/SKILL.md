@@ -28,7 +28,9 @@ Do every step for every image, one image at a time.
 6. **Add it to `src/index.html`** in a `.card`, inside `.frame`, with `width`, `height` and
    useful `alt` text. Show the whole picture, never cropped by the layout. Use the artist's own
    title or words only if the owner supplied them; do not invent them.
-7. Keep a full-size file and an 800 px `-small` file for each picture, as the existing ones do.
+7. Link each picture as `href="assets/art/picture-NN.jpg"` with a new number. The service finds
+   new pictures by that link and emails subscribers, so never renumber or reuse old numbers.
+8. Keep a full-size file and an 800 px `-small` file for each picture, as the existing ones do.
 
 ## Comments
 

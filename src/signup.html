@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src https://little-artist-comments.little-artist-comments.workers.dev; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>New picture emails - Little Artist Gallery</title>
+  <meta name="description" content="Get an email when new pictures are added to Little Artist Gallery.">
+  <link rel="canonical" href="https://littleartistgallery.com/signup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="New picture emails - Little Artist Gallery">
+  <meta property="og:description" content="Get an email when new pictures are added to Little Artist Gallery.">
+  <meta property="og:url" content="https://littleartistgallery.com/signup.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/signup.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 aria-label="Little Artist"><span class="word" aria-hidden="true"><span class="c1">L</span><span class="c2">i</span><span class="c3">t</span><span class="c1">t</span><span class="c2">l</span><span class="c3">e</span></span> <span class="word" aria-hidden="true"><span class="c1">A</span><span class="c2">r</span><span class="c3">t</span><span class="c1">i</span><span class="c2">s</span><span class="c3">t</span></span></h1>
+    <a class="button" href="./">Back to the pictures</a>
+  </header>
+  <main data-api="https://little-artist-comments.little-artist-comments.workers.dev">
+    <div class="narrow">
+      <section id="join" aria-labelledby="join-title">
+        <h2 id="join-title" tabindex="-1">Get an email when I add new pictures</h2>
+        <p>You will get one email at most each day, even if I add lots of pictures.</p>
+        <form id="join-form">
+          <label for="email">Your email address</label>
+          <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+          <button class="button" type="submit">Sign me up</button>
+        </form>
+        <p class="note">Your address is used only for these emails and is never shown on the website. Every email has a link to stop them, which also deletes your address.</p>
+      </section>
+      <section id="link" aria-labelledby="link-title" hidden>
+        <h2 id="link-title" tabindex="-1"></h2>
+        <button class="button" id="link-button" type="button"></button>
+      </section>
+      <p id="status" role="status"></p>
+      <noscript><p>Signing up needs JavaScript to be switched on.</p></noscript>
+    </div>
+  </main>
+  <footer><p>All pictures by Little Artist. Please do not copy them.</p></footer>
+</body>
+</html>
