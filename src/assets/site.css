@@ -58,7 +58,7 @@ h2 { margin: 0 0 1.5rem; color: var(--purple); font-size: 2.25rem; text-align: c
   background: #fff;
 }
 /* Artwork is shown whole, never cropped. */
-.frame img { display: block; width: 100%; height: auto; }
+.frame img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1133; object-fit: contain; }
 .card { --frame: var(--blue); }
 .card:nth-child(3n + 2) { --frame: var(--purple); }
 .card:nth-child(3n) { --frame: var(--red); }
