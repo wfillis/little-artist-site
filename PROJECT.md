@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v11
+Version: v12
 Updated: 2026-12-28
 
 ## Status
@@ -17,7 +17,7 @@ Updated: 2026-12-28
 | Comments | Live. Cloudflare Worker and D1 database `little-artist-comments`. No approval step. Hide one with `comments-api/comments.sh`. |
 | Message alerts | Each new message emails the owner. Failed emails are retried every 10 minutes. |
 | New-picture emails | Open. Linked from the home page. Sent with Resend; the key is the Worker secret `RESEND_API_KEY`. |
-| Pictures | 19 published. One more (a cat, `output/review/cat-picture v1.jpg`) waits for the owner to approve the name removal. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
+| Pictures | 20 published. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white, with a welcome text |
 | HTTPS | On. Certificate to 2027-03-28, renewed by GitHub. |
 
