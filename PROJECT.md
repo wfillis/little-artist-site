@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v4
+Version: v5
 Updated: 2026-12-28
 
 ## Status
@@ -18,6 +18,8 @@ Updated: 2026-12-28
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white. First version shows "Coming soon" frames. |
 
 ## Rules
+
+Locked decisions and privacy rules: `CLAUDE.md`. Working steps: `.claude/skills/little-artist-site/SKILL.md`. Those files take precedence over the summary below.
 
 - This repository is public, including its history. Do not commit the artist's name, age, school, location or photographs of them.
 - Scan every image before upload and remove the artist's written name from the picture. Look at the finished copy at full size to confirm. Never commit the original.

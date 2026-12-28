@@ -3,3 +3,6 @@
 .env.*
 # Original artwork photos stay local: they can contain location data and personal details.
 input/
+# Private terms and local paths.
+CLAUDE.local.md
+.claude/settings.local.json
