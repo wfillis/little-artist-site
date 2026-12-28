@@ -1,6 +1,6 @@
 # Little Artist site: steering file
 
-Version: v1
+Version: v2
 Status: LOCKED
 
 Only the site owner changes the locked decisions below, by saying so in chat. If a request
@@ -17,7 +17,7 @@ Current status and next steps are in `PROJECT.md`.
 | Hosting | GitHub Pages from `wfillis/little-artist-site`. A push to `main` that changes `src/` goes live. |
 | DNS | Four A records on `@` and a `www` CNAME, all "DNS only". Do not turn on the Cloudflare proxy. |
 | Colours | Blue `#1f5fd0`, purple `#6b3fb5`, red `#d42a3c`, on a white or very light background |
-| Comments | Visitors will be able to leave comments |
+| Comments | All visitor comments are allowed and appear straight away, with no approval step (owner, 2026-12-28) |
 
 ## Privacy rules (never relaxed for speed)
 
@@ -32,9 +32,7 @@ Current status and next steps are in `PROJECT.md`.
 
 ## Open, not locked
 
-- Comments method. Recommendation: each comment is approved before it appears. Do not launch
-  comments until the owner has agreed the method.
-- Whether each picture has a title and a few words from the artist.
+- Which service stores the comments. GitHub Pages cannot store them itself.
 
 ## How to work
 

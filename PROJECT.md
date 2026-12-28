@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v5
+Version: v6
 Updated: 2026-12-28
 
 ## Status
@@ -14,7 +14,7 @@ Updated: 2026-12-28
 | Repository | Public since 2026-12-28 |
 | Artist credit | "Little Artist" only |
 | Sales | None. No shop or prints for sale. |
-| Comments | Wanted, not built. Method to be chosen; proposed: each comment is approved before it appears. |
+| Comments | All comments allowed, shown straight away with no approval step. Not built; storage service to be chosen. |
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white. First version shows "Coming soon" frames. |
 
 ## Rules
@@ -27,4 +27,4 @@ Locked decisions and privacy rules: `CLAUDE.md`. Working steps: `.claude/skills/
 
 ## Next step
 
-Add the first pictures to `input/`, prepare clean copies, and publish them. Then choose the comments method.
+Add the first pictures to `input/`, prepare clean copies, and publish them. Choose the comments storage service and build comments.
