@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v7
+Version: v8
 Updated: 2026-12-28
 
 ## Status
@@ -15,7 +15,8 @@ Updated: 2026-12-28
 | Artist credit | "Little Artist" only |
 | Sales | None. No shop or prints for sale. |
 | Comments | Live. Cloudflare Worker and D1 database `little-artist-comments`. No approval step. Hide one with `comments-api/comments.sh`. |
-| Pictures | 10 published. Handwritten web address removed from five. |
+| Message alerts | Each new message emails the owner. Failed emails are retried every 10 minutes. |
+| Pictures | 11 published. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white, with a welcome text |
 | HTTPS | On. Certificate to 2027-03-28, renewed by GitHub. |
 

@@ -43,7 +43,32 @@ async function list(url, env) {
   });
 }
 
-async function create(request, env) {
+// Emails the owner about one comment. notified_at is set only after the email is accepted,
+// so the scheduled run below retries anything that failed.
+async function notify(env, comment) {
+  await env.EMAIL.send({
+    to: env.OWNER_EMAIL,
+    from: { email: 'messages@littleartistgallery.com', name: 'Little Artist Gallery' },
+    subject: 'New message on Little Artist Gallery',
+    text: `${comment.name} wrote:\n\n${comment.message}\n\nSent: ${comment.created_at}\n` +
+      `See it: ${ORIGIN}/#comments\n\nTo hide it, run: comments-api/comments.sh hide ${comment.id}\n`,
+  });
+  await env.DB.prepare('UPDATE comments SET notified_at = ?1 WHERE id = ?2')
+    .bind(new Date().toISOString(), comment.id).run();
+}
+
+async function notifyMissed(env) {
+  // Skips the last minute, when the first attempt may still be running.
+  const before = new Date(Date.now() - 60000).toISOString();
+  const { results } = await env.DB.prepare(
+    'SELECT id, name, message, created_at FROM comments WHERE notified_at IS NULL AND created_at < ?1 ORDER BY created_at LIMIT 20')
+    .bind(before).all();
+  for (const comment of results) {
+    try { await notify(env, comment); } catch (e) { console.error('alert retry failed', comment.id, e?.message); }
+  }
+}
+
+async function create(request, env, ctx) {
   if (request.headers.get('Origin') !== ORIGIN)
     return problem(403, 'origin_not_allowed', 'Comments can only be sent from the gallery website.');
   if (!/^application\/json\b/i.test(request.headers.get('Content-Type') || ''))
@@ -71,13 +96,20 @@ async function create(request, env) {
   body.name = body.name.replace(/\n/g, ' ');
   const created_at = new Date().toISOString();
   // The browser supplies the id, so a retried request cannot post the same comment twice.
-  await env.DB.prepare('INSERT OR IGNORE INTO comments (id, name, message, created_at) VALUES (?1, ?2, ?3, ?4)')
+  const saved = await env.DB.prepare('INSERT OR IGNORE INTO comments (id, name, message, created_at) VALUES (?1, ?2, ?3, ?4)')
     .bind(body.id, body.name, body.message, created_at).run();
-  return reply(201, { id: body.id, name: body.name, message: body.message, created_at });
+  const comment = { id: body.id, name: body.name, message: body.message, created_at };
+  // The visitor does not wait for the email, and an email fault never loses a comment.
+  if (saved.meta.changes === 1)
+    ctx.waitUntil(notify(env, comment).catch((e) => console.error('alert failed', comment.id, e?.message)));
+  return reply(201, comment);
 }
 
 export default {
-  async fetch(request, env) {
+  async scheduled(_event, env) {
+    await notifyMissed(env);
+  },
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
       if (url.pathname === '/healthz') return reply(200, { status: 'ok' });
@@ -90,7 +122,7 @@ export default {
             'Access-Control-Max-Age': '86400',
           });
         case 'GET': return await list(url, env);
-        case 'POST': return await create(request, env);
+        case 'POST': return await create(request, env, ctx);
         default: return problem(405, 'method_not_allowed', 'Method not allowed.', { Allow: 'GET, POST, OPTIONS' });
       }
     } catch (e) {

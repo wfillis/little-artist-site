@@ -9,20 +9,24 @@ const URL_ = 'https://api.test/v1/comments';
 // Runs the real migration and queries on SQLite, the engine D1 uses.
 function setup({ perVisitor = 1000 } = {}) {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../migrations/0001_comments.sql', import.meta.url), 'utf8'));
+  for (const f of ['0001_comments', '0002_notifications'])
+    db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'));
   const seen = {};
   const limiter = (max) => ({ limit: async ({ key }) => ({ success: (seen[key] = (seen[key] || 0) + 1) <= max }) });
   const DB = { prepare(sql) {
     let args = [];
     return { bind(...a) { args = a; return this; },
       all: async () => ({ results: db.prepare(sql).all(...args) }),
-      run: async () => db.prepare(sql).run(...args) };
+      run: async () => ({ meta: { changes: db.prepare(sql).run(...args).changes } }) };
   } };
-  const env = { DB, PER_VISITOR: limiter(perVisitor), EVERYONE: limiter(1000) };
+  const sent = []; const mail = { down: false };
+  const EMAIL = { send: async (m) => { if (mail.down) throw new Error('down'); sent.push(m); } };
+  const jobs = []; const ctx = { waitUntil: (p) => jobs.push(p) };
+  const env = { EMAIL, OWNER_EMAIL: 'owner@example.com', DB, PER_VISITOR: limiter(perVisitor), EVERYONE: limiter(1000) };
   const call = (method, { url = URL_, body, headers = {} } = {}) => worker.fetch(new Request(url, {
     method, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
-    headers: { Origin: SITE, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env);
-  return { db, call };
+    headers: { Origin: SITE, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env, ctx);
+  return { db, call, sent, mail, settle: () => Promise.all(jobs), cron: () => worker.scheduled({}, env) };
 }
 const c = (o = {}) => ({ id: crypto.randomUUID(), name: 'Gran', message: 'Lovely!', ...o });
 
@@ -63,10 +67,22 @@ test('posting too fast is slowed down', async () => {
 });
 test('hidden comments disappear and paging covers the rest once', async () => {
   const { call, db } = setup();
-  const ins = db.prepare('INSERT INTO comments VALUES (?,?,?,?,?)');
+  const ins = db.prepare('INSERT INTO comments (id, name, message, created_at, hidden_at) VALUES (?,?,?,?,?)');
   for (let i = 0; i < 46; i++) ins.run(crypto.randomUUID(), 'n', String(i), `2026-12-28T00:00:0${i % 3}.000Z`, i === 45 ? 'x' : null);
   const got = []; let cur = null;
   do { const r = await (await call('GET', { url: URL_ + (cur ? '?cursor=' + encodeURIComponent(cur) : '') })).json(); got.push(...r.comments); cur = r.next_cursor; } while (cur);
   assert.equal(got.length, 45); assert.equal(new Set(got.map((x) => x.id)).size, 45);
   assert.ok(!got.some((x) => x.message === '45'));
+});
+test('each comment emails the owner once', async () => {
+  const { call, sent, settle, cron, db } = setup(); const body = c();
+  await call('POST', { body }); await call('POST', { body }); await settle();
+  db.exec("UPDATE comments SET created_at = '2026-01-01T00:00:00.000Z'"); await cron();
+  assert.equal(sent.length, 1); assert.equal(sent[0].to, 'owner@example.com'); assert.match(sent[0].text, /Gran wrote:\n\nLovely!/);
+});
+test('a failed email keeps the comment and is retried', async () => {
+  const { call, sent, mail, settle, cron, db } = setup(); mail.down = true;
+  assert.equal((await call('POST', { body: c() })).status, 201); await settle();
+  db.exec("UPDATE comments SET created_at = '2026-01-01T00:00:00.000Z'"); await cron(); assert.equal(sent.length, 0);
+  mail.down = false; await cron(); await cron(); assert.equal(sent.length, 1);
 });
