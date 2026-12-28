@@ -1,13 +1,13 @@
 # Little Artist site
 
-Version: v2
+Version: v3
 Updated: 2026-12-28
 
 ## Status
 
 | Item | State |
 |---|---|
-| Domain | Not registered. littleartist.com is taken (GoDaddy, expires May 2027). Alternative to be chosen. |
+| Domain | littleartistgallery.com, registered 2026-12-28, expires 2027-12-28. No DNS records for the site yet. |
 | Registrar | Cloudflare, as used for the other sites |
 | Hosting | Planned: GitHub Pages, custom domain, DNS at Cloudflare |
 | Repository | Private until launch |
@@ -23,4 +23,4 @@ Updated: 2026-12-28
 
 ## Next step
 
-Choose and register a domain.
+Agree the colour palette and page layout, then build the site. Connect the domain at launch.
