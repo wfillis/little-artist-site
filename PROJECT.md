@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v1
+Version: v2
 Updated: 2026-12-28
 
 ## Status
@@ -11,6 +11,9 @@ Updated: 2026-12-28
 | Registrar | Cloudflare, as used for the other sites |
 | Hosting | Planned: GitHub Pages, custom domain, DNS at Cloudflare |
 | Repository | Private until launch |
+| Artist credit | "Little Artist" only |
+| Sales | None. No shop or prints for sale. |
+| Comments | Visitors can leave comments. Method to be chosen; proposed: each comment is approved before it appears. |
 | Design | Not started. Colour palette to be discussed. |
 
 ## Rules
