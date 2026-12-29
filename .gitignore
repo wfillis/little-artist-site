@@ -13,3 +13,5 @@ inputs/
 output/review/
 # Built by the deploy workflow
 src/sitemap.xml
+# Rendered videos
+output/video/
