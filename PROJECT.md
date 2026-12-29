@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v16
+Version: v17
 Updated: 2026-12-29
 
 ## Status
@@ -20,7 +20,7 @@ Updated: 2026-12-29
 | Pictures | 21 published. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white, with a welcome text |
 | Search | Title, description, share image, structured data, `src/robots.txt`, and a sitemap built at each deploy by `scripts/build_sitemap.py`. Visitor messages and the age are marked to stay out of search snippets; the comments service refuses search engines. Domain verified in Google Search Console and sitemap submitted 2026-12-29. Keep the `google-site-verification` TXT record on @. |
-| YouTube | Channel @LittleArtist-Gallery, created by the owner. Video v1 (`output/video/Little Artist Gallery v1.mp4`, local only) awaits the owner's approval; nothing uploaded. Built by `scripts/make_video.py` with original music. |
+| YouTube | Channel @LittleArtist-Gallery, created by the owner. Video v2 (`output/video/Little Artist Gallery v2.mp4`, local only) awaits the owner's approval; nothing uploaded. Built by `scripts/make_video.py` with original music. |
 | HTTPS | On. Certificate to 2027-03-28, renewed by GitHub. |
 
 ## Rules

@@ -14,7 +14,8 @@ Do every step for every image, one image at a time.
 
 1. **View the original** in `input/` at full size. Zoom into the corners and edges. Look for the
    child's name (including partial, reversed, misspelt or sideways writing), other people's names,
-   a school name, an address, or a person in the photograph.
+   a school name, an address, or a person in the photograph. Also look for shadows of the phone or
+   hand: remove any that stand out or have an unfortunate shape, without altering the drawing.
 2. **Remove the name on a copy,** and any handwritten "little artist .co.uk" web address. Crop if the name is in an empty margin. Otherwise cover it to
    match the surrounding paper. Do not alter the rest of the drawing.
 3. **If the name overlaps the drawing, or you are unsure what the writing says,** show the owner
