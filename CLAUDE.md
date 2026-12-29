@@ -1,6 +1,6 @@
 # Little Artist site: steering file
 
-Version: v5
+Version: v6
 Status: LOCKED
 
 Only the site owner changes the locked decisions below, by saying so in chat. If a request
@@ -22,6 +22,7 @@ Current status and next steps are in `PROJECT.md`.
 | Message alerts | Always email the owner about every new message (owner, 2026-12-28). The address is the Worker secret `OWNER_EMAIL`; never write it in a tracked file. |
 | New-picture emails | Visitors can sign up on `src/signup.html`. Sent with Resend's free plan. One email after an hour with no new pictures, and never more than one a day (owner, 2026-12-28). People must confirm first; unsubscribing deletes their address. |
 | Subscriber privacy | Addresses live only in the D1 database. Never copy them to files, logs, commits or chat. Keep Worker request logging off. |
+| Shadows | Always remove shadows and reflections of the phone, hand or person from every picture before it is published (owner, 2026-12-29). The drawing itself is never altered. |
 | Welcome text | "I am a six year old child who loves to draw." (owner, 2026-12-28) |
 
 ## Privacy rules (never relaxed for speed)

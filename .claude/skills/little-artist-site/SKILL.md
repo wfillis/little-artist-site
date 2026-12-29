@@ -14,24 +14,32 @@ Do every step for every image, one image at a time.
 
 1. **View the original** in `input/` at full size. Zoom into the corners and edges. Look for the
    child's name (including partial, reversed, misspelt or sideways writing), other people's names,
-   a school name, an address, or a person in the photograph. Also look for shadows of the phone or
-   hand: remove any that stand out or have an unfortunate shape, without altering the drawing.
+   a school name, an address, or a person in the photograph. Also look for shadows (step 3).
 2. **Remove the name on a copy,** and any handwritten "little artist .co.uk" web address. Crop if the name is in an empty margin. Otherwise cover it to
    match the surrounding paper. Do not alter the rest of the drawing.
-3. **If the name overlaps the drawing, or you are unsure what the writing says,** show the owner
+3. **Always remove shadows and reflections** of the phone, hand, head or body (owner, 2026-12-29).
+   - Look twice: at normal contrast, then with contrast strongly raised. Check the top edge, the
+     corners and the whole bottom edge, where a head-and-shoulders reflection is easy to miss.
+   - Outline each one in a JSON file and run `remove_shadow.py` (in this folder; usage is at the top
+     of the file). List faint stamps under `keep` and thick objects under `solid`.
+   - The drawing itself must not change. Compare before and after at full size, especially glitter,
+     paint edges and stamps. Where a shadow crosses paint or felt, match the shaded part to the lit
+     part of the same material.
+   - Soft, even room shading and natural creases in the paper may stay.
+4. **If the name overlaps the drawing, or you are unsure what the writing says,** show the owner
    the result and wait for approval before publishing.
-4. **Export for the web:** apply the photo's rotation, resize to at most 1600 px on the longest
+5. **Export for the web:** apply the photo's rotation, resize to at most 1600 px on the longest
    side, and save new pixels only, without EXIF, GPS or other metadata. Save to
    `src/assets/art/` with a neutral name such as `picture-01.jpg`.
-5. **View the exported file** at full size, not the working copy. Confirm the name is gone and
+6. **View the exported file** at full size, not the working copy. Confirm any shadow and the name are gone and
    cannot be made out faintly. Text recognition may help, but it misses children's handwriting,
    so it never replaces looking.
-6. **Add it to `src/index.html`** in a `.card`, inside `.frame`, with `width`, `height` and
+7. **Add it to `src/index.html`** in a `.card`, inside `.frame`, with `width`, `height` and
    useful `alt` text. Show the whole picture, never cropped by the layout. Use the artist's own
    title or words only if the owner supplied them; do not invent them.
-7. Link each picture as `href="assets/art/picture-NN.jpg"` with a new number. The service finds
+8. Link each picture as `href="assets/art/picture-NN.jpg"` with a new number. The service finds
    new pictures by that link and emails subscribers, so never renumber or reuse old numbers.
-8. Keep a full-size file and an 800 px `-small` file for each picture, as the existing ones do.
+9. Keep a full-size file and an 800 px `-small` file for each picture, as the existing ones do.
 
 ## Comments
 
@@ -60,7 +68,7 @@ Do every step for every image, one image at a time.
 
 1. Search the staged changes, file names and commit message for every term in `CLAUDE.local.md`.
    Any match stops the publish.
-2. Confirm nothing from `input/` is staged and each staged image has passed steps 1 to 5 above.
+2. Confirm nothing from `input/` is staged and each staged image has passed steps 1 to 6 above.
 3. Commit and push to `main`. No need to ask the owner about routine git commands.
 4. Check that the deployment succeeded, then check the live page, not only the local copy.
 5. Archive `PROJECT.md` as described in `CLAUDE.local.md`, then update it and raise its version.

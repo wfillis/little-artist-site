@@ -1,6 +1,6 @@
 # Little Artist site
 
-Version: v17
+Version: v18
 Updated: 2026-12-29
 
 ## Status
@@ -17,10 +17,10 @@ Updated: 2026-12-29
 | Comments | Live. Cloudflare Worker and D1 database `little-artist-comments`. No approval step. Hide one with `comments-api/comments.sh`. |
 | Message alerts | Each new message emails the owner. Failed emails are retried every 10 minutes. |
 | New-picture emails | Open. Linked from the home page. Sent with Resend; the key is the Worker secret `RESEND_API_KEY`. |
-| Pictures | 21 published. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
+| Pictures | 21 published. Shadows and reflections removed from 7, 8, 9, 10, 13 and 16. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white, with a welcome text |
 | Search | Title, description, share image, structured data, `src/robots.txt`, and a sitemap built at each deploy by `scripts/build_sitemap.py`. Visitor messages and the age are marked to stay out of search snippets; the comments service refuses search engines. Domain verified in Google Search Console and sitemap submitted 2026-12-29. Keep the `google-site-verification` TXT record on @. |
-| YouTube | Channel @LittleArtist-Gallery, created by the owner. Video v2 (`output/video/Little Artist Gallery v2.mp4`, local only) awaits the owner's approval; nothing uploaded. Built by `scripts/make_video.py` with original music. |
+| YouTube | Channel @LittleArtist-Gallery, created by the owner. Video v3 (`output/video/Little Artist Gallery v3.mp4`, local only) awaits the owner's approval; nothing uploaded. Built by `scripts/make_video.py` with original music. |
 | HTTPS | On. Certificate to 2027-03-28, renewed by GitHub. |
 
 ## Rules
