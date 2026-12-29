@@ -60,3 +60,10 @@ test('a failed email keeps the comment and is retried', async () => {
   db.exec("UPDATE comments SET created_at = '2026-01-01T00:00:00.000Z'"); await cron(); assert.equal(sent.length, 0);
   mail.down = false; await cron(); await cron(); assert.equal(sent.length, 1);
 });
+
+test('search engines may not read the service', async () => {
+  const res = await setup().call('GET', { url: 'https://api.test/robots.txt' });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('Content-Type'), /^text\/plain/);
+  assert.equal(await res.text(), 'User-agent: *\nDisallow: /\n');
+});

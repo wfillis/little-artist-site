@@ -46,6 +46,15 @@ Do every step for every image, one image at a time.
   policy blocks scripts and outside content; a comments service needs a deliberate change to it.
 - Check at 320, 768 and 1280 px wide, with no sideways scrolling, and look at the screenshots.
 
+## Search engines
+
+- The deploy workflow builds `sitemap.xml` from the picture links. Do not edit or commit it.
+- Specific `alt` text is what lets a picture be found, so describe what is drawn. Never put the
+  child's name, age, school or location in titles, descriptions, `alt` text or structured data.
+- Keep `data-nosnippet` on the welcome sentence and the messages, and keep the comments service's
+  `robots.txt` closed, so the age and visitors' names stay out of search results.
+- `src/assets/share.jpg` is the preview shown when the link is shared. It uses published pictures only.
+
 ## Publish
 
 1. Search the staged changes, file names and commit message for every term in `CLAUDE.local.md`.

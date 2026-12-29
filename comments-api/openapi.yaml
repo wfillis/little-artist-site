@@ -1,6 +1,15 @@
 openapi: 3.1.0
 info: { title: Little Artist comments, version: 1.0.0 }
 paths:
+  /robots.txt:
+    get:
+      summary: Tells search engines not to read this service
+      responses:
+        '200':
+          description: Robots rules
+          content:
+            text/plain:
+              schema: { type: string }
   /v1/comments:
     get:
       summary: List visible comments, newest first, 20 at a time

@@ -5,31 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src https://little-artist-comments.little-artist-comments.workers.dev; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Little Artist Gallery</title>
-  <meta name="description" content="A gallery of drawings and paintings by Little Artist.">
+  <title>Little Artist Gallery | Children's drawings and paintings</title>
+  <meta name="description" content="See colourful drawings, paintings and glitter pictures by a young child who loves to draw. Browse the gallery, leave a message or get new picture emails.">
   <link rel="canonical" href="https://littleartistgallery.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Little Artist Gallery">
-  <meta property="og:description" content="A gallery of drawings and paintings by Little Artist.">
+  <meta property="og:title" content="Little Artist Gallery | Children's drawings and paintings">
+  <meta property="og:description" content="See colourful drawings, paintings and glitter pictures by a young child who loves to draw. Browse the gallery, leave a message or get new picture emails.">
   <meta property="og:url" content="https://littleartistgallery.com/">
+  <meta property="og:site_name" content="Little Artist Gallery">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://littleartistgallery.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Little Artist Gallery, with three colourful children's pictures">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/comments.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://littleartistgallery.com/#website",
+      "name": "Little Artist Gallery",
+      "alternateName": "Little Artist",
+      "url": "https://littleartistgallery.com/",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://littleartistgallery.com/#gallery",
+      "name": "Little Artist Gallery | Children's drawings and paintings",
+      "description": "See colourful drawings, paintings and glitter pictures by a young child who loves to draw. Browse the gallery, leave a message or get new picture emails.",
+      "url": "https://littleartistgallery.com/",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://littleartistgallery.com/#website"
+      },
+      "image": "https://littleartistgallery.com/assets/share.jpg"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#gallery">Skip to the pictures</a>
   <header>
     <h1 aria-label="Little Artist"><span class="word" aria-hidden="true"><span class="c1">L</span><span class="c2">i</span><span class="c3">t</span><span class="c1">t</span><span class="c2">l</span><span class="c3">e</span></span> <span class="word" aria-hidden="true"><span class="c1">A</span><span class="c2">r</span><span class="c3">t</span><span class="c1">i</span><span class="c2">s</span><span class="c3">t</span></span></h1>
     <p>Welcome to my gallery!</p>
-    <p>I am a six year old child who loves to draw.</p>
+    <p><span data-nosnippet>I am a six year old child who loves to draw.</span></p>
     <a class="button" href="#gallery">See my pictures</a>
     <a class="button second" href="signup.html">Get new picture emails</a>
   </header>
   <main>
-    <h2 id="gallery" tabindex="-1">My pictures</h2>
+    <h2 id="gallery" tabindex="-1">My drawings and paintings</h2>
     <ul class="grid">
         <li class="card">
-          <a class="frame" href="assets/art/picture-20.jpg"><img src="assets/art/picture-20-small.jpg" srcset="assets/art/picture-20-small.jpg 800w, assets/art/picture-20.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A smiling orange and pink cat with big blue eyes, and the words To kitty I love you so much, love from"></a>
+          <a class="frame" href="assets/art/picture-20.jpg"><img src="assets/art/picture-20-small.jpg" srcset="assets/art/picture-20-small.jpg 800w, assets/art/picture-20.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A smiling orange and pink cat with big blue eyes, and the words To kitty I love you so much, love from" fetchpriority="high"></a>
         </li>
         <li class="card">
           <a class="frame" href="assets/art/picture-12.jpg"><img src="assets/art/picture-12-small.jpg" srcset="assets/art/picture-12-small.jpg 800w, assets/art/picture-12.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="The word anger above a painted red octopus with bright blue eyes"></a>
@@ -56,16 +90,16 @@
           <a class="frame" href="assets/art/picture-19.jpg"><img src="assets/art/picture-19-small.jpg" srcset="assets/art/picture-19-small.jpg 604w, assets/art/picture-19.jpg 1209w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1209" height="1600" alt="A black and grey striped cat with big ears and a long tail, under the printed title Jim The Cat" loading="lazy"></a>
         </li>
         <li class="card">
-          <a class="frame" href="assets/art/picture-11.jpg"><img src="assets/art/picture-11.jpg" width="800" height="567" alt="A family of four colourful crayon people with their arms up, with labels including me and my mum"></a>
+          <a class="frame" href="assets/art/picture-11.jpg"><img src="assets/art/picture-11.jpg" width="800" height="567" alt="A family of four colourful crayon people with their arms up, with labels including me and my mum" loading="lazy"></a>
         </li>
         <li class="card">
-          <a class="frame" href="assets/art/picture-01.jpg"><img src="assets/art/picture-01-small.jpg" srcset="assets/art/picture-01-small.jpg 800w, assets/art/picture-01.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="Large overlapping hearts in purple, red and blue crayon"></a>
+          <a class="frame" href="assets/art/picture-01.jpg"><img src="assets/art/picture-01-small.jpg" srcset="assets/art/picture-01-small.jpg 800w, assets/art/picture-01.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="Large overlapping hearts in purple, red and blue crayon" loading="lazy"></a>
         </li>
         <li class="card">
-          <a class="frame" href="assets/art/picture-02.jpg"><img src="assets/art/picture-02-small.jpg" srcset="assets/art/picture-02-small.jpg 800w, assets/art/picture-02.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A red, brown and purple animal with a tail, two ears and a blue eye"></a>
+          <a class="frame" href="assets/art/picture-02.jpg"><img src="assets/art/picture-02-small.jpg" srcset="assets/art/picture-02-small.jpg 800w, assets/art/picture-02.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A red, brown and purple animal with a tail, two ears and a blue eye" loading="lazy"></a>
         </li>
         <li class="card">
-          <a class="frame" href="assets/art/picture-03.jpg"><img src="assets/art/picture-03-small.jpg" srcset="assets/art/picture-03-small.jpg 800w, assets/art/picture-03.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A purple and red crayon drawing of a rounded shape on top of a rectangle"></a>
+          <a class="frame" href="assets/art/picture-03.jpg"><img src="assets/art/picture-03-small.jpg" srcset="assets/art/picture-03-small.jpg 800w, assets/art/picture-03.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="A purple and red crayon drawing of a rounded shape on top of a rectangle" loading="lazy"></a>
         </li>
         <li class="card">
           <a class="frame" href="assets/art/picture-04.jpg"><img src="assets/art/picture-04-small.jpg" srcset="assets/art/picture-04-small.jpg 800w, assets/art/picture-04.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="The letter I, a purple heart and two smiling people, one with long hair and one with short spiky hair" loading="lazy"></a>
@@ -89,7 +123,7 @@
           <a class="frame" href="assets/art/picture-10.jpg"><img src="assets/art/picture-10-small.jpg" srcset="assets/art/picture-10-small.jpg 800w, assets/art/picture-10.jpg 1600w" sizes="(min-width: 60rem) 23rem, (min-width: 40rem) 46vw, 92vw" width="1600" height="1133" alt="Small patches of red and green glitter with a purple cat stamp" loading="lazy"></a>
         </li>
     </ul>
-    <section id="comments" data-api="https://little-artist-comments.little-artist-comments.workers.dev/v1/comments" aria-labelledby="comments-title">
+    <section id="comments" data-nosnippet data-api="https://little-artist-comments.little-artist-comments.workers.dev/v1/comments" aria-labelledby="comments-title">
       <h2 id="comments-title">Leave a message</h2>
       <form id="comment-form">
         <label for="name">Your first name or nickname</label>

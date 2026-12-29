@@ -11,3 +11,5 @@ node_modules/
 .dev.vars*
 inputs/
 output/review/
+# Built by the deploy workflow
+src/sitemap.xml

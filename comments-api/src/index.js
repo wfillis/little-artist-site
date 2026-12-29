@@ -105,6 +105,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
+      // Search engines may not read this service, so visitors' names and messages stay out of search results.
+      if (url.pathname === '/robots.txt')
+        return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       if (url.pathname === '/healthz') return reply(200, { status: 'ok' });
       // Mail apps call this address directly for one-click unsubscribe, so it has no Origin check.
       if (url.pathname === '/v1/unsubscribe' && request.method === 'POST')

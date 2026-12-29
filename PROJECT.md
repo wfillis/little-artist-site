@@ -1,7 +1,7 @@
 # Little Artist site
 
-Version: v12
-Updated: 2026-12-28
+Version: v13
+Updated: 2026-12-29
 
 ## Status
 
@@ -19,6 +19,7 @@ Updated: 2026-12-28
 | New-picture emails | Open. Linked from the home page. Sent with Resend; the key is the Worker secret `RESEND_API_KEY`. |
 | Pictures | 20 published. Handwritten web address removed from five. Picture 11 came from a 480 x 360 copy; replace it if a full-size photo is supplied. |
 | Design | Blue #1f5fd0, purple #6b3fb5, red #d42a3c on white, with a welcome text |
+| Search | Title, description, share image, structured data, `src/robots.txt`, and a sitemap built at each deploy by `scripts/build_sitemap.py`. Visitor messages and the age are marked to stay out of search snippets; the comments service refuses search engines. Not yet submitted to Google Search Console. |
 | HTTPS | On. Certificate to 2027-03-28, renewed by GitHub. |
 
 ## Rules
@@ -30,5 +31,7 @@ Locked decisions and privacy rules: `CLAUDE.md`. Working steps: `.claude/skills/
 - Strip metadata from artwork images, and use file names that do not contain the name.
 
 ## Next step
+
+Verify the domain in Google Search Console and submit `sitemap.xml` (needs the owner signed in).
 
 Add more pictures when supplied. Optional: a title or a few words from the artist for each picture.
