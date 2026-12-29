@@ -38,6 +38,8 @@ header .button { margin-top: 1.5rem; }
 }
 .button.second { background: var(--blue); }
 .button:hover, .button.second:hover { background: var(--purple); }
+.button.third { background: var(--purple); }
+.button.third:hover { background: var(--blue); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 main { max-width: 75rem; margin: 0 auto; padding: 2.5rem 1rem; }
 h2:focus { outline: none; }
